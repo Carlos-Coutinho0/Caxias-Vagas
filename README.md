@@ -21,7 +21,6 @@ Uma landing page estática para uma plataforma de vagas local em Caxias-MA, com 
 
 1. Abra `index.html` no navegador.
 2. Use as credenciais de teste abaixo para entrar:
-
    - Candidato:
      - Email: `joao@caxias.com`
      - Senha: `123456`
