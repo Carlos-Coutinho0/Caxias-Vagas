@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caxias Vagas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-logo">Caxias Vagas</div>
+    </div>
+    <nav class="main-nav">
+      <button data-section="home">Início</button>
+      <button data-section="jobs">Vagas</button>
+      <button data-section="courses">Cursos</button>
+      <button data-section="about">Sobre</button>
+    </nav>
+    <div class="header-actions-right">
+      <button class="icon-button bag-button" id="bagButton" title="Vagas salvas">
+      </button>
+      <button class="primary-button header-login-button" id="headerLoginButton">Entrar</button>
+      <div class="profile-actions hidden" id="headerActions">
+        <span class="notification">1</span>
+        <button class="icon-button" id="profileButton" title="Perfil">
+          <span class="profile-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="page-section" id="loginSection">
+      <div class="page-card login-card">
+        <div class="tabs">
+          <button class="tab active" id="loginTab">Login</button>
+          <button class="tab" id="registerTab">Cadastro</button>
+        </div>
+        <div class="form-card">
+          <h2 id="formTitle">Entrar no Caxias Vagas</h2>
+          <p id="formSubtitle">Entrar com seu email e senha para acessar sua conta</p>
+          <div class="radio-group">
+            <label><input type="radio" name="userType" value="candidate" checked /> Candidato</label>
+            <label><input type="radio" name="userType" value="company" /> Empresa</label>
+          </div>
+          <div id="loginFields">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="seu@email.com" />
+            <label>Senha</label>
+            <input type="password" id="loginPassword" placeholder="********" />
+            <button class="primary-button" id="loginButton">Entrar</button>
+            <p class="info-text">Credenciais de teste disponíveis abaixo.</p>
+            <div class="credentials-box">
+              <strong>Candidato</strong>
+              <span>Email: joao@caxias.com</span>
+              <span>Senha: 123456</span>
+            </div>
+            <div class="credentials-box">
+              <strong>Empresa</strong>
+              <span>Email: rh@lojacaxias.com</span>
+              <span>Senha: 123456</span>
+            </div>
+          </div>
+          <div id="registerFields" class="hidden">
+            <label>Nome Completo</label>
+            <input type="text" id="registerName" placeholder="Seu nome completo" />
+            <label id="companyNameLabel" class="hidden">Nome da Empresa</label>
+            <input type="text" id="registerCompany" placeholder="Nome da empresa" class="hidden" />
+            <label>Email</label>
+            <input type="email" id="registerEmail" placeholder="seu@email.com" />
+            <label id="cpfLabel">CPF</label>
+            <input type="text" id="registerDocument" placeholder="000.000.000-00" />
+            <label>Senha</label>
+            <input type="password" id="registerPassword" placeholder="********" />
+            <button class="primary-button" id="registerButton">Cadastrar</button>
+          </div>
+          <p class="small-text" id="toggleActionText">Ainda não tem uma conta? <a href="#" id="switchToRegister">Cadastre-se</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="homeSection">
+      <div class="hero-card">
+        <h1>Encontre Seu Próximo Emprego em Caxias</h1>
+        <p>Conectamos profissionais com as melhores oportunidades de trabalho na região de Caxias-MA</p>
+        <div class="search-bar">
+          <input type="search" id="heroSearch" placeholder="Buscar vagas..." />
+          <button class="primary-button" id="heroSearchButton">Buscar</button>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-card">
+          <h3>Vagas Recentes</h3>
+          <div id="featuredJobs">
+            <div class="job-card">
+              <div class="job-details">
+                <div>
+                  <h3>Recepcionista</h3>
+                  <p>Clínica Saúde Caxias</p>
+                  <p>Rua 14 de maio, Seriem</p>
+                </div>
+                <span class="status-badge">CLT</span>
+              </div>
+              <p>Atendimento ao público, agendamento de consultas e suporte administrativo.</p>
+            </div>
+            <div class="job-card">
+              <div class="job-details">
+                <div>
+                  <h3>Auxiliar de Cozinha</h3>
+                  <p>Restaurante Sabor Local</p>
+                  <p>Rua 25 de Agosto, Centro</p>
+                </div>
+                <span class="status-badge">CLT</span>
+              </div>
+              <p>Preparação de alimentos, organização da cozinha e apoio ao chef.</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-card highlight-card">
+          <h3>Para Empresas</h3>
+          <p>Encontre os melhores profissionais para sua empresa em Caxias-MA. Cadastre suas vagas e alcance talentos qualificados.</p>
+          <div class="button-row">
+            <button class="secondary-button" id="companiesRegisterButton">Cadastrar Empresa</button>
+            <button class="primary-button" id="learnMoreButton">Saiba mais</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="jobsSection">
+      <div class="section-header">
+        <h2>Vagas em Caxias</h2>
+        <p>Busque vagas por título, empresa ou localização e candidate-se facilmente.</p>
+      </div>
+      <div class="search-panel">
+        <input type="search" id="jobSearch" placeholder="Buscar vagas por título, empresa ou palavra-chave..." />
+        <input type="text" id="jobLocation" placeholder="Localização (bairro)" />
+        <select id="jobSort">
+          <option value="recent">Mais recentes</option>
+          <option value="salary">Maior salário</option>
+        </select>
+      </div>
+      <div class="filters-row">
+        <label><input type="checkbox" value="CLT" class="job-filter" checked /> CLT</label>
+        <label><input type="checkbox" value="PJ" class="job-filter" checked /> PJ</label>
+        <label><input type="checkbox" value="Estágio" class="job-filter" checked /> Estágio</label>
+        <label><input type="checkbox" value="Temporário" class="job-filter" checked /> Temporário</label>
+      </div>
+      <div id="jobList" class="cards-grid"></div>
+      <div id="jobDetailCard" class="job-card hidden"></div>
+    </section>
+
+    <section class="page-section hidden" id="coursesSection">
+      <div class="section-header">
+        <h2>Aprenda com cursos selecionados</h2>
+        <p>Aprimore suas habilidades com cursos pensados para aumentar suas chances no mercado de trabalho em Caxias-MA.</p>
+      </div>
+      <div class="cards-grid courses-grid">
+        <div class="course-card">
+          <div class="course-badge">Gratuito</div>
+          <h3>Excel Avançado</h3>
+          <p class="course-company">SENAC Caxias</p>
+          <p>Aprenda a usar Excel em nível avançado para aumentar sua produtividade no trabalho.</p>
+          <p class="course-duration">Duração: 40 horas</p>
+          <button class="secondary-button">Ver Curso</button>
+        </div>
+        <div class="course-card">
+          <div class="course-badge paid">Pago</div>
+          <h3>Atendimento ao Cliente</h3>
+          <p class="course-company">Vendas Cursos CX</p>
+          <p>Aprenda a oferecer atendimento de excelência e fidelizar clientes.</p>
+          <p class="course-duration">Duração: 30 horas</p>
+          <button class="secondary-button">Ver Curso</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="aboutSection">
+      <div class="about-card">
+        <h2>Sobre o Caxias Vagas</h2>
+        <p>O Caxias Vagas é uma plataforma dedicada a conectar empresas e profissionais na região de Caxias, no Maranhão. Nossa missão é facilitar o processo de recrutamento para empresas locais e ajudar os moradores de Caxias a encontrar oportunidades de emprego na sua própria cidade.</p>
+        <h3>Nossa Missão</h3>
+        <p>Promover o desenvolvimento econômico e social de Caxias-MA através da conexão entre empresas locais e talentos da região, reduzindo o desemprego e fortalecendo o mercado de trabalho local.</p>
+        <h3>Para Candidatos</h3>
+        <ul>
+          <li>Vagas exclusivas de empresas da região</li>
+          <li>Ferramentas para criar um perfil profissional completo</li>
+          <li>Opção de upload do seu currículo</li>
+          <li>Processo de candidatura simplificado</li>
+          <li>Cursos recomendados para melhorar sua empregabilidade</li>
+        </ul>
+        <h3>Para Empresas</h3>
+        <ul>
+          <li>Divulgar vagas de emprego</li>
+          <li>Encontrar candidatos qualificados na região</li>
+          <li>Gerenciar processos seletivos</li>
+          <li>Avaliar currículos e candidaturas</li>
+          <li>Reduzir custos e tempo no processo de recrutamento</li>
+        </ul>
+        <h3>Entre em Contato</h3>
+        <p>Email: email@gmail.com</p>
+        <p>Telefone: (99) 99999-9999</p>
+        <p>Endereço: Rua Principal, 123, Centro - Caxias, MA</p>
+        <div class="button-row">
+          <button class="primary-button" data-section="jobs">Ver Vagas</button>
+          <button class="secondary-button" id="aboutCreateAccount">Criar Conta</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="candidateSection">
+      <div class="section-header candidate-header">
+        <div>
+          <h2>Olá, <span id="candidateName"></span></h2>
+          <p><span id="candidateEmail"></span> • Candidato</p>
+        </div>
+        <button class="primary-button" id="candidateProfileButton">Meu Perfil</button>
+      </div>
+      <div id="candidateDashboardWrapper">
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Minhas Vagas</h3>
+            <div id="candidateApplications">
+              <div class="job-card">
+                <div class="job-details">
+                  <div>
+                    <h3>Recepcionista</h3>
+                    <p>Clínica Saúde Caxias</p>
+                    <p>Rua 14 de maio, Seriem</p>
+                  </div>
+                  <span class="status-badge">CLT</span>
+                </div>
+                <p>Vaga para recepcionista com atendimento ao público, agendamento e suporte administrativo.</p>
+              </div>
+              <div class="job-card">
+                <div class="job-details">
+                  <div>
+                    <h3>Auxiliar de Cozinha</h3>
+                    <p>Restaurante Sabor Local</p>
+                    <p>Rua 25 de Agosto, Centro</p>
+                  </div>
+                  <span class="status-badge">CLT</span>
+                </div>
+                <p>Auxiliar de cozinha para preparar ingredientes, organizar a área e dar suporte ao chef.</p>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Perfil Profissional</h3>
+            <p><strong>Telefone:</strong> <span id="candidatePhone">(99) 99999-9999</span></p>
+            <p><strong>Endereço:</strong> <span id="candidateAddress">Caxias-MA</span></p>
+            <p><strong>Biografia:</strong> <span id="candidateBio">Buscando novas oportunidades.</span></p>
+            <button class="secondary-button" id="candidateEditProfile">Editar Perfil</button>
+          </div>
+        </div>
+      </div>
+      <div id="candidateProfileSection" class="dashboard-card hidden">
+        <h3>Perfil do Candidato</h3>
+        <div class="job-form-grid">
+          <label>Nome Completo<input type="text" id="profileFullName" /></label>
+          <label>Email<input type="email" id="profileEmail" disabled /></label>
+          <label>Telefone<input type="text" id="profilePhone" /></label>
+          <label>Endereço<input type="text" id="profileAddress" /></label>
+          <label>Biografia<textarea id="profileBio"></textarea></label>
+          <label>Formação Acadêmica<textarea id="profileEducation" placeholder="Ex: Bacharelado em Ciência da Computação"></textarea></label>
+          <label>Habilidades<textarea id="profileSkills" placeholder="Ex: JavaScript, React, SQL"></textarea></label>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" id="cancelCandidateProfile">Cancelar</button>
+          <button class="primary-button" id="saveCandidateProfile">Salvar Alterações</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="companySection">
+      <div class="section-header candidate-header">
+        <div>
+          <h2>Painel Administrativo</h2>
+          <p>Empresa: <span id="companyName"></span></p>
+        </div>
+        <button class="primary-button" id="newJobButton">Nova Vaga</button>
+      </div>
+      <div class="company-controls">
+        <button class="secondary-button active" id="manageJobsButton">Gerenciar Vagas</button>
+        <button class="secondary-button" id="companyProfileButton">Perfil da Empresa</button>
+      </div>
+      <div id="companyJobsSection" class="dashboard-card company-panel">
+        <h3>Vagas de Emprego</h3>
+        <div id="companyJobsTable">
+          <table class="company-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Localização</th>
+                <th>Tipo</th>
+                <th>Candidatos</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Recepcionista</td>
+                <td>Rua 14 de maio, Seriem</td>
+                <td>CLT</td>
+                <td>3</td>
+                <td>Ativa</td>
+              </tr>
+              <tr>
+                <td>Auxiliar Administrativo</td>
+                <td>Rua 12 de abril, Centro</td>
+                <td>CLT</td>
+                <td>1</td>
+                <td>Ativa</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="companyProfileSection" class="dashboard-card hidden company-panel">
+        <h3>Perfil da Empresa</h3>
+        <div class="profile-panel">
+          <p><strong>Site:</strong> <span id="companySite"></span></p>
+          <p><strong>Endereço:</strong> <span id="companyAddress"></span></p>
+          <p><strong>Setor:</strong> <span id="companySector"></span></p>
+          <p><strong>Fundação:</strong> <span id="companyFounded"></span></p>
+          <p><strong>Email:</strong> <span id="companyContactEmail"></span></p>
+          <p><strong>Telefone:</strong> <span id="companyContactPhone"></span></p>
+          <p><strong>Descrição:</strong></p>
+          <p id="companyDescription"></p>
+          <button class="secondary-button" id="editCompanyProfile">Editar Perfil</button>
+        </div>
+      </div>
+      <div id="companyCandidatesSection" class="dashboard-card hidden company-panel">
+        <button class="back-link" id="backToCompanyJobs">← Voltar para vagas</button>
+        <h3>Candidatos por Vaga</h3>
+        <div id="companyCandidatesTable"></div>
+      </div>
+      <div id="companyProfileEditSection" class="dashboard-card hidden company-panel">
+        <button class="back-link" id="cancelCompanyProfileEdit">← Voltar</button>
+        <h3>Editar Perfil da Empresa</h3>
+        <div class="job-form-grid">
+          <label>Nome da Empresa<input type="text" id="editCompanyName" /></label>
+          <label>Site<input type="text" id="editCompanySite" /></label>
+          <label>Endereço<input type="text" id="editCompanyAddress" /></label>
+          <label>Setor<input type="text" id="editCompanySector" /></label>
+          <label>Ano de Fundação<input type="text" id="editCompanyFounded" /></label>
+          <label>Email de Contato<input type="email" id="editCompanyContactEmail" /></label>
+          <label>Telefone de Contato<input type="text" id="editCompanyPhone" /></label>
+          <label>Descrição<textarea id="editCompanyDescription"></textarea></label>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" id="cancelEditCompanyProfile">Cancelar</button>
+          <button class="primary-button" id="saveCompanyProfile">Salvar Alterações</button>
+        </div>
+      </div>
+      <div id="jobFormSection" class="dashboard-card hidden company-panel">
+        <button class="back-link" id="backToJobs">← Voltar para vagas</button>
+        <h3 id="jobFormTitle">Criar Nova Vaga</h3>
+        <div class="job-form-grid">
+          <label>Título da Vaga<input type="text" id="jobTitle" placeholder="Ex: Vendedor" /></label>
+          <label>Localização<input type="text" id="jobLocationField" placeholder="Ex: Centro" /></label>
+          <label>Tipo de Contrato<input type="text" id="jobType" placeholder="Ex: CLT" /></label>
+          <label>Salário<input type="text" id="jobSalary" placeholder="Ex: R$1512,00" /></label>
+          <label>Data de Publicação<input type="date" id="jobPublishDate" /></label>
+          <label>Data Limite<input type="date" id="jobDeadline" /></label>
+          <label>Descrição da Vaga<textarea id="jobDescription" placeholder="Descreva a vaga, responsabilidades e benefícios..."></textarea></label>
+          <label>Requisitos<textarea id="jobRequirements" placeholder="Ex: Experiência com vendas"></textarea></label>
+          <label>Responsabilidades<textarea id="jobResponsibilities" placeholder="Ex: Realizar vendas"></textarea></label>
+          <div class="status-row">
+            <span>Status da Vaga</span>
+            <label><input type="radio" name="jobStatus" value="Ativa" checked /> Ativa</label>
+            <label><input type="radio" name="jobStatus" value="Inativa" /> Inativa</label>
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" id="cancelJobForm">Cancelar</button>
+          <button class="primary-button" id="saveJobButton">Criar Vaga</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Caxias Vagas</h3>
+        <p>Conectando profissionais e empresas em Caxias-MA. Encontre oportunidades e talentos locais em um só lugar.</p>
+      </div>
+      <div>
+        <h3>Links Úteis</h3>
+        <ul>
+          <li><button class="footer-link" data-section="jobs">Vagas</button></li>
+          <li><button class="footer-link" data-section="courses">Cursos</button></li>
+          <li><button class="footer-link" data-section="about">Para Empresas</button></li>
+          <li><button class="footer-link" data-section="about">Sobre nós</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p>Email: email@gmail.com</p>
+        <p>Telefone: (99) 99999-9999</p>
+        <p>Caxias, Maranhão - Brasil</p>
+      </div>
+    </div>
+    <p class="footer-copy">2025 Caxias Vagas. Todos os direitos reservados.</p>
+  </footer>
+
+  <div class="toast hidden" id="toastMessage"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
